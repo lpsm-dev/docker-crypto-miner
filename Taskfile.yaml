@@ -9,9 +9,6 @@ vars:
   CLEAR: tput reset
   PATH_ERROR: is not installed or correctly configured in PATH.
 
-includes:
-  precommit: .github/taskfiles/pre-commit.yaml
-
 tasks:
   hooks:
     desc: Install Lefthook in this checkout
