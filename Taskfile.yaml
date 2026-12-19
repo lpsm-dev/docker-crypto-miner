@@ -13,6 +13,17 @@ includes:
   precommit: .github/taskfiles/pre-commit.yaml
 
 tasks:
+  hooks:
+    desc: Install Lefthook in this checkout
+    cmds:
+      - lefthook install
+
+  staged:
+    desc: Check staged whitespace and scan staged changes for secrets
+    cmds:
+      - git diff --cached --check
+      - gitleaks git --pre-commit --staged --redact --no-banner .
+
   default:
     silent: true
     aliases: [commands]
