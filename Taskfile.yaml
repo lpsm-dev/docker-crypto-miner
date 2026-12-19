@@ -38,3 +38,13 @@ tasks:
         msg: "yamllint {{.PATH_ERROR}}"
     cmds:
       - yamllint -c {{ .TASKFILE_DIR }}/.github/config/.yamllint.yaml .
+
+  check:
+    desc: Run pull request checks locally
+    cmds:
+      - git diff --check
+      - git diff --cached --check
+      - if [ "${GITHUB_EVENT_NAME:-}" = pull_request ]; then git diff --check HEAD^1 HEAD; fi
+      - actionlint .github/workflows/_task-check.yaml
+      - python3 -m json.tool package.json >/dev/null
+      - "yamllint -d '{rules: {key-duplicates: enable}}' docker-compose.yaml"
