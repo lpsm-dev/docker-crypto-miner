@@ -29,7 +29,7 @@ A containerized solution for mining crypto using [XMRig](https://github.com/xmri
 
 This repository contains a containerized setup of the xmrig tool, which allows you to go from zero to mining in about 5 minutes on any architecture running containers.
 
-CPU mining can be profitable using algorithms such as: `RandomX`, `Cryptonight` or `Equihash`. Learn more about profitability [here](https://www.nicehash.com/profitability-calculator).
+The [Dockerfile](Dockerfile) builds the image. The [infrastructure examples](infra/README.md) cover separate deployment targets. Reviewing these files requires no running workload.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -37,19 +37,16 @@ CPU mining can be profitable using algorithms such as: `RandomX`, `Cryptonight` 
 
 ## Setup
 
-Install Task, Lefthook, Gitleaks, Python 3, yamllint and actionlint. Run `task hooks` once per clone. Before each commit, `task staged` checks the index for whitespace errors and secrets. Before each push, `task check` runs the project checks.
+Use Git, Bash and Python 3 to inspect the project without starting a miner. From the repository root, run the following checks.
 
-To configure your system for the development of this project, follow the steps below:
-
-- Install [asdf](https://asdf-vm.com/) to manage runtime dependencies.
-- Install runtime dependencies.
-
-```bash
-cut -d' ' -f1 .tool-versions | xargs -I{} sh -c 'asdf plugin add "$1"' -- {}
-asdf install
+```sh
+bash -n src/xmrig/entrypoint.sh
+python3 -m json.tool package.json >/dev/null
 ```
 
-- Run task from the root of the repository to see available commands. We use task in place of make for this project. See [Taskfile.yml](Taskfile.yml) for more information.
+Both commands finish silently on success. The [entrypoint](src/xmrig/entrypoint.sh) is the runtime interface. Compare its inputs with the [Compose service](docker-compose.yaml) before changing defaults. See [Contributing](CONTRIBUTING.md) for local checks and review guidance.
+
+For the [local hooks](.lefthook/README.md), install Task, Lefthook, Gitleaks, yamllint, actionlint and Commitizen (`cz`) alongside Python 3. Run `task hooks` once per clone. Before each commit, `task staged` checks the index for whitespace errors and secrets. Before each push, `task check` runs the project checks.
 
 ## Variables
 

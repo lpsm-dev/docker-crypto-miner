@@ -1,0 +1,31 @@
+# Contributing to docker-crypto-miner
+
+## Check the files without running a workload
+
+Use Git, Bash, Python 3 and yamllint from the clone root. No wallet, mining pool, cloud account or Docker daemon is required.
+
+```sh
+bash -n src/xmrig/entrypoint.sh
+python3 -m json.tool package.json >/dev/null
+yamllint -d '{rules: {key-duplicates: enable}}' docker-compose.yaml
+git diff --check
+```
+
+Expect no diagnostics. These commands check syntax, duplicate YAML keys and whitespace. They do not build or run the image.
+
+Follow the [hook setup guide](.lefthook/README.md) to install Task, Lefthook, Gitleaks and Commitizen (`cz`). Install actionlint for the workflow check. Run `task hooks` once per clone, `task staged` before committing and `task check` before pushing.
+
+## Review by change type
+
+| Change | Evidence to include |
+| --- | --- |
+| [Entrypoint](src/xmrig/entrypoint.sh) | The affected variable, its default and how a missing value is handled |
+| [Image](Dockerfile) | The build stage, source and expected runtime files |
+| [Compose](docker-compose.yaml) | How the service supplies the changed input |
+| [Infrastructure](infra/README.md) | The target environment and resources the change would affect |
+
+## Pull requests
+
+Branch from `main` and use a Conventional Commit title. Describe one change, the expected behavior, the commands run and anything untested. Use placeholders for private data. Keep wallet addresses, configuration files with secrets and live logs out of examples.
+
+Only run workloads on systems where the owner and provider permit them. Report security issues privately to the maintainer.
