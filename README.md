@@ -37,6 +37,8 @@ CPU mining can be profitable using algorithms such as: `RandomX`, `Cryptonight` 
 
 ## Setup
 
+Install Task, Lefthook, Gitleaks, Python 3, yamllint and actionlint. Run `task hooks` once per clone. Before each commit, `task staged` checks the index for whitespace errors and secrets. Before each push, `task check` runs the project checks.
+
 To configure your system for the development of this project, follow the steps below:
 
 - Install [asdf](https://asdf-vm.com/) to manage runtime dependencies.
