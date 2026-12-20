@@ -50,6 +50,7 @@ tasks:
   check:
     desc: Run pull request checks locally
     cmds:
+      - python3 -B .github/tests/test-release-policy.py
       - git diff --check
       - git diff --cached --check
       - if [ "${GITHUB_EVENT_NAME:-}" = pull_request ]; then git diff --check HEAD^1 HEAD; fi

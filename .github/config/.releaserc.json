@@ -45,10 +45,6 @@
     ["@semantic-release/changelog", {
       "changelogFile": "CHANGELOG.md",
       "changelogTitle": "# Semantic Versioning Changelog"
-    }],
-    ["@semantic-release/git", {
-      "assets": ["CHANGELOG.md", "README.md"],
-      "message": "chore(release): version <%= nextRelease.version %> - <%= new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: 'numeric' }) %>"
     }]
   ]
 }
