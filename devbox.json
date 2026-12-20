@@ -13,6 +13,6 @@
     "kubernetes-helm@3.19.1",
     "kustomize@5.8.1",
     "terraform-docs@0.21.0",
-    "tflint@0.61.0"
+    "tflint@0.64.0"
   ]
 }
