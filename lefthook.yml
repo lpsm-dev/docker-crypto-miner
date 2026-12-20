@@ -1,0 +1,29 @@
+---
+pre-commit:
+  jobs:
+    - name: staged-checks
+      run: task staged
+    - name: json
+      glob: "*.json"
+      run: |
+        for file in {staged_files}; do
+          python3 -I -m json.tool "$file" >/dev/null || exit 1
+        done
+    - name: index
+      run: python3 -I .lefthook/check-index.py
+
+commit-msg:
+  jobs:
+    - script: conventional-commit.sh
+      runner: sh
+
+pre-push:
+  jobs:
+    - name: project-checks
+      run: task check
+    - name: branch-messages
+      run: |
+        count=$(git rev-list --count origin/main..HEAD) || exit 1
+        if [ "$count" != 0 ]; then
+          cz check --rev-range origin/main..HEAD
+        fi
