@@ -37,8 +37,6 @@ The [Dockerfile](Dockerfile) builds the image. The [infrastructure examples](inf
 
 ## Setup
 
-To configure your system for the development of this project, follow the steps below:
-
 Use Git, Bash and Python 3 to inspect the project without starting a miner. From the repository root, run the following checks.
 
 ```sh
@@ -47,6 +45,8 @@ python3 -m json.tool package.json >/dev/null
 ```
 
 Both commands finish silently on success. The [entrypoint](src/xmrig/entrypoint.sh) is the runtime interface. Compare its inputs with the [Compose service](docker-compose.yaml) before changing defaults. See [Contributing](CONTRIBUTING.md) for local checks and review guidance.
+
+For the [local hooks](.lefthook/README.md), install Task, Lefthook, Gitleaks, yamllint, actionlint and Commitizen (`cz`) alongside Python 3. Run `task hooks` once per clone. Before each commit, `task staged` checks the index for whitespace errors and secrets. Before each push, `task check` runs the project checks.
 
 ## Variables
 

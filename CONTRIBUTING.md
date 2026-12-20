@@ -13,7 +13,7 @@ git diff --check
 
 Expect no diagnostics. These commands check syntax, duplicate YAML keys and whitespace. They do not build or run the image.
 
-When the [local hooks](https://github.com/lpsm-dev/docker-crypto-miner/pull/245) are present, install Task, Lefthook, Gitleaks and actionlint. Run `task hooks` once, `task staged` before commit and `task check` before push.
+Follow the [hook setup guide](.lefthook/README.md) to install Task, Lefthook, Gitleaks and Commitizen (`cz`). Install actionlint for the workflow check. Run `task hooks` once per clone, `task staged` before committing and `task check` before pushing.
 
 ## Review by change type
 
