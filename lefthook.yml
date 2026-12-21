@@ -19,11 +19,8 @@ commit-msg:
 
 pre-push:
   jobs:
+    - script: conventional-commits.sh
+      runner: sh
+      use_stdin: true
     - name: project-checks
       run: task check
-    - name: branch-messages
-      run: |
-        count=$(git rev-list --count origin/main..HEAD) || exit 1
-        if [ "$count" != 0 ]; then
-          cz check --rev-range origin/main..HEAD
-        fi

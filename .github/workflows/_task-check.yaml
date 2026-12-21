@@ -10,6 +10,8 @@ jobs:
   check:
     permissions:
       contents: read
-    uses: lpsm-dev/lpsm-dev/.github/workflows/task-check.yaml@7c1f1cb482c6a0a220df3413d206f36538f8d1e1
+    uses: lpsm-dev/lpsm-dev/.github/workflows/task-check.yaml@3ffabfd11364cf930e6eff564f4686464dd12954
     with:
       profile: base
+      validate-commits: true
+      test-affected: true

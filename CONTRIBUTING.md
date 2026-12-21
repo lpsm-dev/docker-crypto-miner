@@ -13,7 +13,7 @@ git diff --check
 
 Expect no diagnostics. These commands check syntax, duplicate YAML keys and whitespace. They do not build or run the image.
 
-Follow the [hook setup guide](.lefthook/README.md) to install Task, Lefthook, Gitleaks and Commitizen (`cz`). Install actionlint for the workflow check. Run `task hooks` once per clone, `task staged` before committing and `task check` before pushing.
+Follow the [hook setup guide](.lefthook/README.md) to install Task, Lefthook, Gitleaks and Python 3. Install actionlint for the workflow check. Run `task hooks` once per clone, `task staged` before committing and `task check` before pushing.
 
 ## Review by change type
 
