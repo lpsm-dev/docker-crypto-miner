@@ -70,7 +70,7 @@ tasks:
       - git diff --check
       - git diff --cached --check
       - if [ "${GITHUB_EVENT_NAME:-}" = pull_request ]; then git diff --check HEAD^1 HEAD; fi
-      - actionlint .github/workflows/_task-check.yaml
+      - actionlint .github/workflows/_task-check.yaml .github/workflows/ci-build.yaml .github/workflows/ci-quality.yaml
       - python3 -m json.tool package.json >/dev/null
       - "yamllint -d '{rules: {key-duplicates: enable}}' docker-compose.yaml"
 
