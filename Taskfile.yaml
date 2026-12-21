@@ -54,7 +54,17 @@ tasks:
     cmds:
       - sh -n src/circleci/run.sh
       - bash -n src/xmrig/entrypoint.sh
-      - python3 -m json.tool src/xmrig/config/xmrig.json >/dev/null
+      - sh -n infra/terraform/setup-ec2/files/scripts/run.sh
+      - |
+        python3 -I - <<'PY'
+        import json
+
+        def reject_constant(value):
+            raise ValueError(f"Invalid JSON constant {value} in src/xmrig/config/xmrig.json")
+
+        with open("src/xmrig/config/xmrig.json", encoding="utf-8") as config:
+            json.load(config, parse_constant=reject_constant)
+        PY
       - python3 -I .github/tests/test-commit-checks.py
       - python3 -B .github/tests/test-release-policy.py
       - git diff --check
