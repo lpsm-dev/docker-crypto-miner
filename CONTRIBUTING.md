@@ -15,6 +15,8 @@ Expect no diagnostics. These commands check syntax, duplicate YAML keys and whit
 
 Follow the [hook setup guide](.lefthook/README.md) to install Task, Lefthook, Gitleaks and Python 3. Install actionlint for the workflow check and yamllint for Compose. The check parses the scripts under `src/` and the EC2 user data script with their respective shells. It rejects malformed JSON and non-finite constants in `src/xmrig/config/xmrig.json` without running the container. Run `task hooks` once per clone, `task staged` before committing and `task check` before pushing.
 
+Both build stages use the official Alpine image from Docker Hub so Dependabot can resolve base image updates. For changes to the base image, verify the manifest includes amd64, arm64, arm/v7 and arm/v6 before publishing.
+
 ## Review by change type
 
 | Change | Evidence to include |
