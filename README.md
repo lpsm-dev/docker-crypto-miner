@@ -7,13 +7,12 @@ This repository packages [XMRig](https://github.com/xmrig/xmrig) in a container 
 
 <!-- START_TABLE_OF_CONTENTS -->
 
-1\. [Docker Crypto Miner](#docker-crypto-miner)<br>
-&nbsp;&nbsp;&nbsp;1\.1. [1. Inspect the project](#1-inspect-the-project)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1\.1.1. [1.1. Git hooks](#11-git-hooks)<br>
-&nbsp;&nbsp;&nbsp;1\.2. [2. Configuration](#2-configuration)<br>
-&nbsp;&nbsp;&nbsp;1\.3. [3. Run the container](#3-run-the-container)<br>
-&nbsp;&nbsp;&nbsp;1\.4. [4. Concepts](#4-concepts)<br>
-&nbsp;&nbsp;&nbsp;1\.5. [5. Documents](#5-documents)<br>
+[1. Inspect the project](#1-inspect-the-project)<br>
+&nbsp;&nbsp;&nbsp;[1.1. Git hooks](#11-git-hooks)<br>
+[2. Configuration](#2-configuration)<br>
+[3. Run the container](#3-run-the-container)<br>
+[4. Concepts](#4-concepts)<br>
+[5. Documents](#5-documents)<br>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
