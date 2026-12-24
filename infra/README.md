@@ -25,6 +25,8 @@ K9s is a terminal based UI to interact with your Kubernetes clusters. The aim of
 
 Kind is a tool for running local Kubernetes clusters using Docker container "nodes". Kind was primarily designed for testing Kubernetes itself, but may be used for local development or CI.
 
+Run from `infra/kubernetes`:
+
 ```bash
 kind create cluster --config kind.yaml
 kind delete cluster
@@ -34,8 +36,10 @@ kind delete cluster
 
 Helm is a tool that streamlines installing and managing Kubernetes applications. Think of it like Apt/Yum/Homebrew for K8S.
 
+Run from `infra/kubernetes/helm`:
+
 ```bash
-docker build -t xmrig:main .
+docker build -t xmrig:main ../../..
 kind load docker-image xmrig:main
 helm upgrade -i xmrig . --create-namespace -n xmrig -f values.yaml
 kubectl get ns

@@ -46,7 +46,7 @@ The preferred way to configure XMRig is a JSON configuration file, because it is
 | REFERRAL_CODE | Param to educe mining rater |
 | WALLET_ADDRESS | Wallet address |
 | WORKER_NAME | Worker name |
-| XMRIG_CONFIG_FILE | XMRig config file reference |
+| XMRIG_CONFIG_FILE | XMRig config file, fixed at `/usr/src/mining/config/xmrig.json` |
 
 ## 3. Run the container
 
