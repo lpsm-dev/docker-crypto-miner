@@ -5,7 +5,7 @@
 
 This repository packages [XMRig](https://github.com/xmrig/xmrig) in a container for study of how a miner is configured and started. It is for educational use. Review a cloud provider's terms before running a miner on rented equipment.
 
-[CI](https://github.com/lpsm-dev/docker-crypto-miner/actions/workflows/_task-check.yaml)
+[![CI](https://github.com/lpsm-dev/docker-crypto-miner/actions/workflows/_task-check.yaml/badge.svg)](https://github.com/lpsm-dev/docker-crypto-miner/actions/workflows/_task-check.yaml)
 
 <!-- START_TABLE_OF_CONTENTS -->
 
