@@ -67,6 +67,7 @@ tasks:
         PY
       - python3 -I .github/tests/test-commit-checks.py
       - python3 -B .github/tests/test-release-policy.py
+      - python3 -B .github/tests/test-image-policy.py
       - git diff --check
       - git diff --cached --check
       - if [ "${GITHUB_EVENT_NAME:-}" = pull_request ]; then git diff --check HEAD^1 HEAD; fi
