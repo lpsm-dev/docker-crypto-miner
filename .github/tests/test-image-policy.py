@@ -9,10 +9,12 @@ class ImagePolicy(unittest.TestCase):
         workflow = Path(".github/workflows/ci-build.yaml").read_text()
         platforms = re.findall(r"^\s+platforms: (linux/\S+)$", workflow, re.MULTILINE)
         self.assertEqual(len(platforms), 1, "ci-build.yaml must publish one platform list")
-        self.assertNotIn(
-            "linux/arm/v6", platforms[0].split(","),
-            "Remove linux/arm/v6 from ci-build.yaml: XMRig supports ARM from ARMv7, "
-            "so the binary built for ARMv6 stops with an illegal instruction",
+        self.assertEqual(
+            set(platforms[0].split(",")),
+            {"linux/amd64", "linux/arm64", "linux/arm/v7"},
+            "Do not publish ARMv6 from ci-build.yaml: XMRig supports ARM from ARMv7, "
+            "so the binary built for ARMv6 stops with an illegal instruction. For another "
+            "platform, run its binary on that CPU before adding it here",
         )
 
 
