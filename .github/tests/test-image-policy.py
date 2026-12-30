@@ -1,4 +1,4 @@
-"""Keep the published platforms limited to those XMRig can be built for."""
+"""Keep the image publishing workflow on supported platforms and a token that does not expire."""
 import re
 import unittest
 from pathlib import Path
@@ -15,6 +15,20 @@ class ImagePolicy(unittest.TestCase):
             "so the binary built for ARMv6 stops with an illegal instruction. For another "
             "platform, run its binary on that CPU before adding it here. The first item is "
             "the emulator setup",
+        )
+
+    def test_registry_login_uses_the_workflow_token(self):
+        workflow = Path(".github/workflows/ci-build.yaml").read_text()
+        build = re.search(r"^  build:\n(.*?)(?=^  \w)", workflow, re.MULTILINE | re.DOTALL).group(1)
+        self.assertEqual(
+            re.findall(r"^\s+password: (.+)$", workflow, re.MULTILINE),
+            ["${{ secrets.GITHUB_TOKEN }}"],
+            "Log in to GHCR with GITHUB_TOKEN: a stored personal token expires and stops publishing",
+        )
+        self.assertEqual(
+            re.findall(r"^    permissions:\n((?:      .+\n)+)", build, re.MULTILINE),
+            ["      contents: read\n      packages: write\n"],
+            "The build job needs packages: write to push the image, and nothing more",
         )
 
 
