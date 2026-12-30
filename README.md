@@ -63,6 +63,8 @@ docker container run \
   ghcr.io/lpsm-dev/docker-crypto-miner:main
 ```
 
+The image is built for `linux/amd64`, `linux/arm64` and `linux/arm/v7`. XMRig does not support ARMv6 boards, such as the Raspberry Pi Zero, Zero W and Pi 1.
+
 Follow logs with `docker logs -f crypto-miner` or `docker logs --tail 1000 crypto-miner`. Kubernetes examples are in [infra/README.md](infra/README.md).
 
 ## 4. Concepts
