@@ -22,7 +22,9 @@ RUN git clone --single-branch --depth 1 --branch="$XMRIG_VERSION" "$XMRIG_URL" \
 # Stage 2: Copy XMRig binary into a smaller image
 FROM docker.io/library/alpine:3.25.1
 
-RUN apk add --no-cache bash screen cpulimit \
+# The Alpine tag stays fixed between releases, so take the security fixes from its repository.
+RUN apk upgrade --no-cache \
+    && apk add --no-cache bash screen cpulimit \
     && addgroup --gid 1000 xmrig \
     && adduser --uid 1000 -H -D -G xmrig -h /bin/xmrig xmrig
 
