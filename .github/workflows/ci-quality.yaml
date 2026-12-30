@@ -12,7 +12,7 @@ permissions: {}
 jobs:
   test:
     name: Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
@@ -21,27 +21,26 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          fetch-depth: 0
 
-      # On pull requests, PR checks already validates commits and scans for secrets.
-      - name: Commit Lint
-        if: github.event_name == 'push'
-        uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed # v6
-        continue-on-error: true
+      - name: Install verified tools
+        run: |
+          download() {
+            curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 --max-time 120 -o "$3" "$1"
+            echo "$2  $3" | sha256sum --check -
+          }
+          download https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64 \
+            c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507 "$RUNNER_TEMP/hadolint"
+          download https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb "$RUNNER_TEMP/gitleaks.tar.gz"
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          chmod 755 "$RUNNER_TEMP/hadolint" "$RUNNER_TEMP/gitleaks"
 
+      # PR checks scans each commit, but not content added only in a merge commit.
       - name: Secret Detection
-        if: github.event_name == 'push'
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_ENABLE_COMMENTS: 'false'
-          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: 'false'
-        continue-on-error: false
+        run: |
+          "$RUNNER_TEMP/gitleaks" dir --redact --no-banner .
 
       - name: Hadolint
-        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
-        with:
-          dockerfile: Dockerfile
-          recursive: false
-          config: ${{ github.workspace }}/.github/config/.hadolint.yaml
-          verbose: true
+        if: ${{ !cancelled() }}
+        run: |
+          "$RUNNER_TEMP/hadolint" --config .github/config/.hadolint.yaml Dockerfile
