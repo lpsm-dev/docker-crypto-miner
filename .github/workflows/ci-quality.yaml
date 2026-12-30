@@ -38,7 +38,7 @@ jobs:
       # PR checks scans each commit, but not content added only in a merge commit.
       - name: Secret Detection
         run: |
-          "$RUNNER_TEMP/gitleaks" dir --redact --no-banner .
+          "$RUNNER_TEMP/gitleaks" dir --redact --verbose --no-banner .
 
       - name: Hadolint
         if: ${{ !cancelled() }}
