@@ -40,7 +40,9 @@
       ]}
     }],
     ["@semantic-release/github", {
-      "addReleases": "top"
+      "addReleases": "top",
+      "successCommentCondition": false,
+      "failCommentCondition": false
     }],
     ["@semantic-release/changelog", {
       "changelogFile": "CHANGELOG.md",

@@ -1,5 +1,50 @@
 # Semantic Versioning Changelog
 
+## [1.5.4](https://github.com/lpsm-dev/docker-crypto-miner/compare/1.5.3...1.5.4) (2026-12-30)
+
+### :bug: Fix
+
+* **docker:** install the Alpine security updates in the image ([#269](https://github.com/lpsm-dev/docker-crypto-miner/issues/269)) ([9fbf2a8](https://github.com/lpsm-dev/docker-crypto-miner/commit/9fbf2a8c900691ffb566a52823f1ffe7da82b0cc))
+
+## [1.5.3](https://github.com/lpsm-dev/docker-crypto-miner/compare/1.5.2...1.5.3) (2026-12-30)
+
+### :repeat: CI
+
+* change code ([a8a1115](https://github.com/lpsm-dev/docker-crypto-miner/commit/a8a1115fa57aec4c5978c0025995b1a11ddf1a7a))
+* change quality ([5f9d2ab](https://github.com/lpsm-dev/docker-crypto-miner/commit/5f9d2ab846490dd56dfe17bcbef24653c8847400))
+* change release ([f4f176d](https://github.com/lpsm-dev/docker-crypto-miner/commit/f4f176d37007c89545ccf5449bb45b243e722233))
+* **release:** propose changelog updates for review ([#249](https://github.com/lpsm-dev/docker-crypto-miner/issues/249)) ([1d762d1](https://github.com/lpsm-dev/docker-crypto-miner/commit/1d762d1d12290b8ff8a613c2b9cd7aea47594758))
+* **security:** constrain container workflow permissions ([#252](https://github.com/lpsm-dev/docker-crypto-miner/issues/252)) ([9f8c114](https://github.com/lpsm-dev/docker-crypto-miner/commit/9f8c1144b6b64cf14e51638a4a6093c17d35616e))
+* update task check pin ([#248](https://github.com/lpsm-dev/docker-crypto-miner/issues/248)) ([9550999](https://github.com/lpsm-dev/docker-crypto-miner/commit/95509999def3bee4f2b965dcc0f4461bd6767fed))
+* update task check pin ([#257](https://github.com/lpsm-dev/docker-crypto-miner/issues/257)) ([c74d762](https://github.com/lpsm-dev/docker-crypto-miner/commit/c74d7625a6693af67012b81ad41ff17f22b7d3a4))
+* update task check pin ([#265](https://github.com/lpsm-dev/docker-crypto-miner/issues/265)) ([afd2cb4](https://github.com/lpsm-dev/docker-crypto-miner/commit/afd2cb43c9ecc0a35021773341632b970fe65722))
+
+### :memo: Docs
+
+* add an offline contribution path ([#246](https://github.com/lpsm-dev/docker-crypto-miner/issues/246)) ([ee522b7](https://github.com/lpsm-dev/docker-crypto-miner/commit/ee522b74acb47a0e39ad6dbad1a1fca97ff9f1e8))
+* align the README with the shared DevKit structure ([#260](https://github.com/lpsm-dev/docker-crypto-miner/issues/260)) ([1e4afa2](https://github.com/lpsm-dev/docker-crypto-miner/commit/1e4afa22f5125770db1342ce1e66cca0243ed001))
+* fix stale references in the READMEs ([#262](https://github.com/lpsm-dev/docker-crypto-miner/issues/262)) ([a0079bd](https://github.com/lpsm-dev/docker-crypto-miner/commit/a0079bd67ce3b9bbc7fb64bc63128476a29d33f4))
+* **readme:** apply the shared root anatomy ([#261](https://github.com/lpsm-dev/docker-crypto-miner/issues/261)) ([a7b8f43](https://github.com/lpsm-dev/docker-crypto-miner/commit/a7b8f436b9db8a5e34d3b4bb00248b8e523ebd7c))
+* rm donations ([8494427](https://github.com/lpsm-dev/docker-crypto-miner/commit/84944271b07c3213ecf1456d4108297cb3e06e57))
+* rm empty line ([d117d80](https://github.com/lpsm-dev/docker-crypto-miner/commit/d117d8091c977e00f4b67be3569aaa462bcf5dc7))
+* rm empty line ([98c45da](https://github.com/lpsm-dev/docker-crypto-miner/commit/98c45da5ae44dd6addf02d928fe3db038a424189))
+* rm empty line ([76e5168](https://github.com/lpsm-dev/docker-crypto-miner/commit/76e5168e9d89507d75ddf54b1bb7d998c54b4259))
+* small changes style ([438d26c](https://github.com/lpsm-dev/docker-crypto-miner/commit/438d26c06b506ef3bbad7b8508837088912239ec))
+
+### :sparkles: News
+
+* **ci:** validate commit ranges and changed files with Lefthook ([#250](https://github.com/lpsm-dev/docker-crypto-miner/issues/250)) ([cd51185](https://github.com/lpsm-dev/docker-crypto-miner/commit/cd511856c9c119d74dcba6105fdfb334e2a6098d))
+
+### :bug: Fix
+
+* **ci:** publish the image with the workflow token ([#268](https://github.com/lpsm-dev/docker-crypto-miner/issues/268)) ([3a59287](https://github.com/lpsm-dev/docker-crypto-miner/commit/3a59287c861cce32677a087583681dbfd7b24a9b))
+* **deps:** resolve Alpine updates from Docker Hub ([#255](https://github.com/lpsm-dev/docker-crypto-miner/issues/255)) ([82db11b](https://github.com/lpsm-dev/docker-crypto-miner/commit/82db11b6e79f10de0ed7f8a4c3a93c7597c899c2))
+* **docker:** drop the broken ARMv6 image and repair Hadolint ([#267](https://github.com/lpsm-dev/docker-crypto-miner/issues/267)) ([514bc0c](https://github.com/lpsm-dev/docker-crypto-miner/commit/514bc0c6628ab15af35d90ed5eaaeb5319a6638b)), closes [#242](https://github.com/lpsm-dev/docker-crypto-miner/issues/242)
+
+### :white_check_mark: Test
+
+* **config:** parse shell entry points and bundled JSON ([#251](https://github.com/lpsm-dev/docker-crypto-miner/issues/251)) ([3c895f3](https://github.com/lpsm-dev/docker-crypto-miner/commit/3c895f3fc7f39452b18d43549f003ec0cce61675))
+
 ## [1.5.2](https://github.com/lpsm-dev/docker-crypto-miner/compare/1.5.1...1.5.2) (2024-09-04)
 
 

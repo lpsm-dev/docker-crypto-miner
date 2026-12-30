@@ -1,13 +1,17 @@
 ---
-name: Manual - Docker Build
+name: Docker Build
 
+# Only the release workflow calls this one, so every published image has a Git tag and a GitHub release.
 on:
-  workflow_dispatch:
+  workflow_call:
     inputs:
-      git-tag:
-        description: Git Tag
-        default: 1.0.0
+      version:
+        description: Released version. The Git tag must exist.
+        type: string
         required: true
+    secrets:
+      SNYK_TOKEN:
+        required: false
 
 env:
   REGISTRY: ghcr.io
@@ -28,6 +32,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: refs/tags/${{ inputs.version }}
           persist-credentials: false
           fetch-depth: 0
 
@@ -69,7 +74,7 @@ jobs:
             type=edge,enable=true,branch=main
             type=ref,enable=true,event=branch
             type=ref,enable=true,event=tag
-            type=semver,pattern={{version}},value=${{ github.event.inputs.git-tag }}
+            type=semver,pattern={{version}},value=${{ inputs.version }}
 
       - name: Build and push
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
@@ -92,12 +97,13 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: refs/tags/${{ inputs.version }}
           persist-credentials: false
           fetch-depth: 0
 
       - name: Which image are we scanning?
         env:
-          SCAN_TAG: ${{ inputs.git-tag }}
+          SCAN_TAG: ${{ inputs.version }}
         run: |
           printf 'Image to scan: %s/%s:%s\n' "$REGISTRY" "$IMAGE_NAME" "$SCAN_TAG"
 
@@ -105,7 +111,7 @@ jobs:
         id: trivy
         uses: aquasecurity/trivy-action@475ab18123c21804f6ef7a5d0f5c80d7f136cc78 # master
         with:
-          image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.event.inputs.git-tag }}
+          image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ inputs.version }}
           format: sarif
           vuln-type: "os,library"
           output: trivy-results.sarif
@@ -115,6 +121,8 @@ jobs:
         if: always()
         with:
           sarif_file: trivy-results.sarif
+          # Keep one history of alerts: the default name follows the workflow that starts the run.
+          category: .github/workflows/ci-build.yaml:scan
 
       - name: Run Snyk to check Docker image for vulnerabilities
         continue-on-error: true
