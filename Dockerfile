@@ -35,6 +35,6 @@ COPY [ "./src/xmrig", "." ]
 RUN chown -R xmrig:xmrig /usr/src/mining \
     && chmod +x entrypoint.sh
 
-USER xmrig
+USER 1000:1000
 
 CMD [ "bash", "/usr/src/mining/entrypoint.sh" ]

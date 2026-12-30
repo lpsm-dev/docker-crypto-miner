@@ -4,6 +4,8 @@ name: CI - Quality
 on:
   push:
     branches: [main]
+  # A linter update must fail in its own pull request, not after the merge.
+  pull_request:
 
 permissions: {}
 
@@ -21,11 +23,14 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      # On pull requests, PR checks already validates commits and scans for secrets.
       - name: Commit Lint
+        if: github.event_name == 'push'
         uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed # v6
         continue-on-error: true
 
       - name: Secret Detection
+        if: github.event_name == 'push'
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
