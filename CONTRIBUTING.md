@@ -17,6 +17,8 @@ Follow the [hook setup guide](.lefthook/README.md) to install Task, Lefthook, Gi
 
 Both build stages use the official Alpine image from Docker Hub so Dependabot can resolve base image updates. For changes to the base image, verify the manifest includes amd64, arm64 and arm/v7 before publishing. Do not publish arm/v6: XMRig supports ARM from ARMv7.
 
+The runtime stage upgrades the Alpine packages, so a new publication includes the security fixes released after the base image. An image that is already published does not change.
+
 ## Review by change type
 
 | Change | Evidence to include |
