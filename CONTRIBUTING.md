@@ -19,6 +19,22 @@ Both build stages use the official Alpine image from Docker Hub so Dependabot ca
 
 The runtime stage upgrades the Alpine packages, so a new publication includes the security fixes released after the base image. An image that is already published does not change.
 
+## Releases
+
+Run `Manual - Semantic Release` on `main`. It is the only way to publish: nobody types a version.
+
+1. semantic-release reads the commits since the last tag, picks the version and creates the Git tag and the GitHub release.
+2. The same run builds that tag and pushes the image with the same version, plus `latest`, `main` and `edge`.
+3. The changelog update goes to a review branch. Merge its pull request before the next release.
+
+When no commit needs a new version, the run ends without a tag and without an image. A new run does not rebuild a version that already has an image.
+
+| When a run fails | What to do |
+| --- | --- |
+| No tag was created | Start a new run |
+| The tag exists, but the GitHub release or the image is missing | Use "Re-run failed jobs" on that run, before the next release: a later re-run moves `latest` back |
+| The changelog entry is missing | Copy it to `CHANGELOG.md` from the GitHub release: a re-run does not write it |
+
 ## Review by change type
 
 | Change | Evidence to include |

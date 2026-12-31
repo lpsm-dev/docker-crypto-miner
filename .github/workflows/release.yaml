@@ -24,6 +24,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -35,10 +37,6 @@ jobs:
         with:
           kind: changelog
           preflight: 'true'
-      - name: Require the configured release credential
-        env:
-          RELEASE_AUTH: ${{ secrets.GH_TOKEN }}
-        run: test -n "$RELEASE_AUTH" || { echo "Missing release credential. Check the configured release secret."; exit 1; }
       - name: Setup Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7
         with:
@@ -50,8 +48,28 @@ jobs:
       - name: Publish tags and generate the changelog locally
         run: npx --no-install semantic-release --extends ./.github/config/.releaserc.json
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Find the version to publish
+        id: version
+        run: sh .github/scripts/version-to-publish.sh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Queue changelog for review
         uses: lpsm-dev/lpsm-dev/.github/actions/propose-generated@9a0e3ef5b06e3decd545d88418bf8dff51e56623
         with:
           kind: changelog
+
+  image:
+    name: Image
+    needs: release
+    # Publish the image of a new tag even when only the changelog step failed.
+    if: ${{ !cancelled() && needs.release.outputs.version != '' }}
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
+    uses: ./.github/workflows/ci-build.yaml
+    with:
+      version: ${{ needs.release.outputs.version }}
+    secrets:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
