@@ -1,5 +1,11 @@
 # Semantic Versioning Changelog
 
+## [1.5.5](https://github.com/lpsm-dev/docker-crypto-miner/compare/1.5.4...1.5.5) (2026-12-31)
+
+### :bug: Fix
+
+* **ci:** publish the image only from a release ([#270](https://github.com/lpsm-dev/docker-crypto-miner/issues/270)) ([4254c3a](https://github.com/lpsm-dev/docker-crypto-miner/commit/4254c3a2a9c28eb34fa253f2b26482f3d3eb7c64))
+
 ## [1.5.4](https://github.com/lpsm-dev/docker-crypto-miner/compare/1.5.3...1.5.4) (2026-12-30)
 
 ### :bug: Fix
